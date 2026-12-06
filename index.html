@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Pedro Bañez Paucar">
+<meta name="description" content="FacturaYa: toma la foto de tu factura y se llena sola la tabla con IGV y total.">
+<meta name="theme-color" content="#0A0F0D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FacturaYa">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>FacturaYa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- Diseñado y desarrollado por Pedro Bañez Paucar (PB) - 2026 -->
+<main id="app">
+
+  <!-- 1. TABLA -->
+  <section id="v-tabla" class="view" aria-labelledby="t-tabla">
+    <header class="top">
+      <div class="brand"><img src="icons/icon-192.png" width="40" height="40" alt=""><h1 id="t-tabla">FacturaYa</h1></div>
+      <div class="topbtns"><button id="btn-bg" class="ghost" type="button" aria-label="Cambiar el fondo de la app">Fondo</button><button id="btn-install" class="ghost" hidden type="button">Instalar app</button></div>
+    </header>
+
+    <div id="ios-tip" class="tip" hidden>Para instalarla en iPhone: toca el botón Compartir y elige <b>Agregar a inicio</b>.</div>
+
+    <div class="cards">
+      <div class="card"><span class="lbl">Subtotal</span><span class="big" id="s-sub">S/ 0.00</span></div>
+      <div class="card"><span class="lbl">IGV 18%</span><span class="big" id="s-igv">S/ 0.00</span></div>
+      <div class="card hot"><span class="lbl">Total</span><span class="big" id="s-tot">S/ 0.00</span></div>
+    </div>
+
+    <div class="field">
+      <label for="q">Buscar por nombre de empresa</label>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Escribe un nombre">
+    </div>
+    <div id="chips" class="chips" role="group" aria-label="Filtrar por tipo"></div>
+
+    <div class="rowline">
+      <span id="count" class="muted"></span>
+      <button id="btn-xlsx" class="outline" type="button">Bajar a Excel</button>
+    </div>
+
+    <div id="empty" class="empty" hidden>
+      <img src="icons/icon-192.png" width="72" height="72" alt="">
+      <p id="empty-text">Aún no tienes facturas. Toca <b>Escanear</b> y toma la primera foto.</p>
+    </div>
+
+    <div id="tablewrap" class="tablewrap" tabindex="0" aria-label="Tabla de facturas">
+      <table>
+        <thead><tr><th>Fecha</th><th>RUC</th><th>Empresa</th><th>Detalle</th><th>Tipo</th><th class="libre">Nota</th><th class="n">Subtotal</th><th class="n">IGV 18%</th><th class="n">Total</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="muted small">Toca una fila para corregirla o borrarla. El IGV y el total se calculan solos.</p>
+    <button id="btn-scan" class="fab" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>Escanear</button>
+  </section>
+
+  <!-- 2. ESCANEAR -->
+  <section id="v-escanear" class="view" hidden aria-labelledby="t-esc">
+    <header class="top">
+      <button class="back" data-go="tabla" type="button">← Tabla</button>
+      <span class="muted">Paso 1 de 2</span>
+    </header>
+    <h2 id="t-esc">Escanear factura</h2>
+    <div class="finder" id="finder">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <div id="finder-empty" class="finder-empty">
+        <img src="icons/icon-192.png" width="84" height="84" alt="">
+        <p>Pon la factura sobre una mesa, con buena luz y sin sombra. Toma la foto de frente.</p>
+      </div>
+      <img id="preview" class="preview" alt="Foto de la factura" hidden>
+      <div id="busy" class="busy" hidden><div class="bar"><span id="bar-fill"></span></div></div>
+    </div>
+    <p id="scan-status" class="status" role="status" aria-live="polite">Toca el botón verde para tomar la foto.</p>
+    <div class="controls">
+      <label class="round" for="gal" aria-label="Elegir foto de la galería"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></label>
+      <label class="shutter" for="cam" aria-label="Tomar foto"><span></span></label>
+      <button class="round" id="btn-manual" type="button" aria-label="Escribir los datos a mano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg></button>
+    </div>
+    <p class="muted small center">Galería · Foto · Escribir a mano</p>
+    <input class="sr" id="cam" type="file" accept="image/*" capture="environment">
+    <input class="sr" id="gal" type="file" accept="image/*">
+  </section>
+
+  <!-- 3. REVISAR -->
+  <section id="v-revisar" class="view" hidden aria-labelledby="t-rev">
+    <header class="top">
+      <button class="back" id="btn-cancel" type="button">← Cancelar</button>
+      <span class="muted">Paso 2 de 2</span>
+    </header>
+    <h2 id="t-rev">Revisa los datos</h2>
+    <div id="notice" class="notice" hidden role="alert"></div>
+
+    <div class="hero">
+      <span class="lbl">Total de la factura</span>
+      <span class="huge" id="h-total">S/ 0.00</span>
+      <div class="split"><span>Subtotal <b id="h-sub">0.00</b></span><span>IGV 18% <b id="h-igv">0.00</b> · automático</span></div>
+    </div>
+
+    <form id="form" novalidate autocomplete="off">
+      <div class="two">
+        <div class="field"><label for="f-fecha">Fecha</label><input id="f-fecha" inputmode="numeric" placeholder="04/12/2026"><span class="err" id="e-fecha"></span></div>
+        <div class="field"><label for="f-ruc">RUC</label><input id="f-ruc" inputmode="numeric" maxlength="11" placeholder="11 números"><span class="err" id="e-ruc"></span></div>
+      </div>
+      <div class="field"><label for="f-empresa">Empresa donde compraste</label><input id="f-empresa" placeholder="Nombre de la empresa"><span class="err" id="e-empresa"></span></div>
+      <div class="field"><label for="f-detalle">Detalle: lo que compraste</label><input id="f-detalle" placeholder="Por ejemplo: Diésel B5, 8 galones"></div>
+
+      <div class="field">
+        <span class="fl" id="tl">Tipo <span class="muted">· la app te sugiere uno</span></span>
+        <div id="tipos" class="chips wrap" role="group" aria-labelledby="tl"></div>
+        <div id="newtype" class="newtype" hidden>
+          <label class="sr" for="f-newtype">Nombre del tipo nuevo</label>
+          <input id="f-newtype" placeholder="Nombre del tipo nuevo" maxlength="24">
+          <button id="btn-addtype" type="button" class="solid small">Agregar</button>
+        </div>
+        <span class="err" id="e-tipo"></span>
+      </div>
+
+      <div class="field"><label for="f-sub">Subtotal (S/)</label><input id="f-sub" inputmode="decimal" placeholder="0.00" class="right"><span class="err" id="e-sub"></span></div>
+      <div class="field"><label for="f-nota">Nota (opcional)</label><input id="f-nota" placeholder="Espacio libre para lo que quieras"></div>
+
+      <details class="raw" id="raw"><summary>Ver el texto que leyó la app</summary><pre id="raw-text"></pre></details>
+
+      <button id="btn-save" class="solid" type="submit">Guardar en la tabla</button>
+      <button id="btn-delete" class="danger" type="button" hidden>Borrar esta factura</button>
+    </form>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <h3 id="m-title">¿Borrar esta factura?</h3>
+    <p id="m-text" class="muted">No se puede deshacer.</p>
+    <div class="two"><button id="m-no" class="outline" type="button">No, volver</button><button id="m-yes" class="danger" type="button">Sí, borrar</button></div>
+  </div>
+</div>
+
+<script src="vendor/tesseract.min.js"></script>
+<script src="vendor/xlsx.mini.min.js"></script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

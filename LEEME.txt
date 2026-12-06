@@ -1,0 +1,28 @@
+FacturaYa
+Diseñado y desarrollado por Pedro Bañez Paucar (PB) - 2026
+
+QUÉ HACE
+Tomas la foto de una factura y la app llena sola una fila con: fecha, RUC, empresa,
+detalle, tipo, subtotal, IGV 18% y total. Tú revisas, corriges si hace falta y guardas.
+Tiene buscador por nombre de empresa y baja todo a Excel (con fórmulas).
+Funciona sin internet y los datos se quedan en tu teléfono.
+
+CÓMO INSTALARLA EN TU CELULAR (con GitHub Pages, gratis)
+1. Entra a github.com y crea un repositorio nuevo, público, con el nombre: facturaya
+2. Toca "Add file" y luego "Upload files".
+3. Sube TODO lo que está dentro de esta carpeta (index.html, app.js, la carpeta vendor, la carpeta icons, etc.).
+   No subas el .zip, sube los archivos ya abiertos.
+4. Toca "Commit changes".
+5. Ve a Settings, luego Pages. En "Branch" elige main y carpeta /root. Toca Save.
+6. Espera 1 o 2 minutos. Tu app quedará en:  https://TU-USUARIO.github.io/facturaya/
+7. Abre ese enlace en el celular.
+   - Android (Chrome): toca los 3 puntos y elige "Instalar aplicación".
+   - iPhone (Safari): toca Compartir y elige "Agregar a inicio".
+8. Abre FacturaYa desde el ícono nuevo. La primera vez que leas una foto demora un poco más.
+
+IMPORTANTE
+- Revisa siempre los datos antes de guardar. Con poca luz o fotos movidas la lectura puede fallar.
+- Los datos viven en el navegador de tu teléfono. Si borras los datos del navegador, se pierden.
+  Baja a Excel de vez en cuando para tener una copia.
+- Si cambias el logo o el código y vuelves a subirlo, cambia el número de VERSION en sw.js
+  para que los teléfonos reciban la versión nueva.
