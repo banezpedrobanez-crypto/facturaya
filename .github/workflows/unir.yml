@@ -1,0 +1,22 @@
+# diseñado y desarrollado por Pedro Bañez Paucar (PB) - 2026
+name: unir-archivos
+on:
+  push:
+    paths:
+      - 'vendor-parts/**'
+permissions:
+  contents: write
+jobs:
+  unir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unir pedazos
+        run: |
+          for f in tesseract-core-lstm.wasm.js tesseract-core-simd-lstm.wasm.js; do cat vendor-parts/$f.p* > vendor/$f; done
+          git rm -rq vendor-parts
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add vendor
+          git commit -m "Unir archivos grandes"
+          git push
