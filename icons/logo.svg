@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Diseñado y desarrollado por Pedro Bañez Paucar (PB) - 2026 -->
+  <defs><radialGradient id="g" cx="25%" cy="18%" r="85%"><stop offset="0" stop-color="#E9FF85"/><stop offset="0.55" stop-color="#C6F432"/><stop offset="1" stop-color="#A9DB12"/></radialGradient></defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <g fill="none" stroke="#0F1A15" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 170V122a32 32 0 0 1 32-32h48"/><path d="M422 170V122a32 32 0 0 0-32-32h-48"/>
+    <path d="M90 342v48a32 32 0 0 0 32 32h48"/><path d="M422 342v48a32 32 0 0 1-32 32h-48"/>
+  </g>
+  <path d="M170 126h172v262l-21.5 18-21.5-18-21.5 18-21.5-18-21.5 18-21.5-18-21.5 18-21.5-18z" fill="#0F1A15"/>
+  <rect x="196" y="154" width="86" height="16" rx="8" fill="#C6F432"/>
+  <rect x="196" y="188" width="120" height="10" rx="5" fill="#4C6357"/>
+  <rect x="196" y="210" width="98" height="10" rx="5" fill="#4C6357"/>
+  <rect x="196" y="232" width="120" height="10" rx="5" fill="#4C6357"/>
+  <circle cx="256" cy="316" r="38" fill="#C6F432"/>
+  <path d="M238 316l13 13 25-27" fill="none" stroke="#0F1A15" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
