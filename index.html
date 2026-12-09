@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="Pedro Bañez Paucar">
-<meta name="description" content="FacturaYa: toma la foto de tu factura y se llena sola la tabla con IGV y total.">
-<meta name="theme-color" content="#0A0F0D">
+<meta name="description" content="FacturaYa: toma la foto de tu factura y se llena sola la tabla con IGV y total, separada por meses.">
+<meta name="theme-color" content="#07061A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FacturaYa">
@@ -18,89 +18,120 @@
 </head>
 <body>
 <!-- Diseñado y desarrollado por Pedro Bañez Paucar (PB) - 2026 -->
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <main id="app">
 
-  <!-- 1. TABLA -->
-  <section id="v-tabla" class="view" aria-labelledby="t-tabla">
-    <header class="top">
-      <div class="brand"><img src="icons/icon-192.png" width="40" height="40" alt=""><h1 id="t-tabla">FacturaYa</h1></div>
-      <div class="topbtns"><button id="btn-bg" class="ghost" type="button" aria-label="Cambiar el fondo de la app">Fondo</button><button id="btn-install" class="ghost" hidden type="button">Instalar app</button></div>
-    </header>
-
-    <div id="ios-tip" class="tip" hidden>Para instalarla en iPhone: toca el botón Compartir y elige <b>Agregar a inicio</b>.</div>
-
-    <div class="cards">
-      <div class="card"><span class="lbl">Subtotal</span><span class="big" id="s-sub">S/ 0.00</span></div>
-      <div class="card"><span class="lbl">IGV 18%</span><span class="big" id="s-igv">S/ 0.00</span></div>
-      <div class="card hot"><span class="lbl">Total</span><span class="big" id="s-tot">S/ 0.00</span></div>
-    </div>
-
-    <div class="field">
-      <label for="q">Buscar por nombre de empresa</label>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Escribe un nombre">
-    </div>
-    <div id="chips" class="chips" role="group" aria-label="Filtrar por tipo"></div>
-
-    <div class="rowline">
-      <span id="count" class="muted"></span>
-      <button id="btn-xlsx" class="outline" type="button">Bajar a Excel</button>
-    </div>
-
-    <div id="empty" class="empty" hidden>
-      <img src="icons/icon-192.png" width="72" height="72" alt="">
-      <p id="empty-text">Aún no tienes facturas. Toca <b>Escanear</b> y toma la primera foto.</p>
-    </div>
-
-    <div id="tablewrap" class="tablewrap" tabindex="0" aria-label="Tabla de facturas">
-      <table>
-        <thead><tr><th>Fecha</th><th>RUC</th><th>Empresa</th><th>Detalle</th><th>Tipo</th><th class="libre">Nota</th><th class="n">Subtotal</th><th class="n">IGV 18%</th><th class="n">Total</th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-    <p class="muted small">Toca una fila para corregirla o borrarla. El IGV y el total se calculan solos.</p>
-    <button id="btn-scan" class="fab" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>Escanear</button>
-  </section>
-
-  <!-- 2. ESCANEAR -->
-  <section id="v-escanear" class="view" hidden aria-labelledby="t-esc">
-    <header class="top">
-      <button class="back" data-go="tabla" type="button">← Tabla</button>
-      <span class="muted">Paso 1 de 2</span>
-    </header>
-    <h2 id="t-esc">Escanear factura</h2>
-    <div class="finder" id="finder">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <div id="finder-empty" class="finder-empty">
-        <img src="icons/icon-192.png" width="84" height="84" alt="">
-        <p>Pon la factura sobre una mesa, con buena luz y sin sombra. Toma la foto de frente.</p>
+  <!-- 1. INICIO -->
+  <section id="v-inicio" class="view" aria-label="Inicio">
+    <div class="head">
+      <div class="who">
+        <p class="muted" id="saludo">Hola</p>
+        <div id="name-show" class="name-row">
+          <h1 id="nombre">Pedro</h1>
+          <button id="btn-name" class="icon-btn" type="button" aria-label="Cambiar tu nombre"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
+        </div>
+        <form id="name-edit" class="name-row" hidden>
+          <label class="sr" for="f-name">Tu nombre</label>
+          <input id="f-name" maxlength="24" autocomplete="off">
+          <button class="icon-btn solid" type="submit" aria-label="Guardar nombre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+        </form>
       </div>
-      <img id="preview" class="preview" alt="Foto de la factura" hidden>
-      <div id="busy" class="busy" hidden><div class="bar"><span id="bar-fill"></span></div></div>
+      <span class="pill" id="mes-pill">Dic 2026</span>
     </div>
-    <p id="scan-status" class="status" role="status" aria-live="polite">Toca el botón verde para tomar la foto.</p>
-    <div class="controls">
-      <label class="round" for="gal" aria-label="Elegir foto de la galería"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></label>
-      <label class="shutter" for="cam" aria-label="Tomar foto"><span></span></label>
-      <button class="round" id="btn-manual" type="button" aria-label="Escribir los datos a mano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg></button>
+
+    <div class="glass hero">
+      <p class="muted small" id="hero-lbl">Gastado este mes</p>
+      <p class="huge" id="h-tot">S/ 0<span>.00</span></p>
+      <p class="split"><span><span class="muted">Subtotal</span> <b id="h-sub">0.00</b></span><span><span class="muted">IGV 18%</span> <b id="h-igv">0.00</b></span><span><span class="muted">Facturas</span> <b id="h-n">0</b></span></p>
+      <div class="mix" id="mix" aria-hidden="true"></div>
+      <p class="muted tiny" id="reset-note">Se reinicia solo el 1 de cada mes. Los meses pasados quedan en Historial.</p>
     </div>
-    <p class="muted small center">Galería · Foto · Escribir a mano</p>
-    <input class="sr" id="cam" type="file" accept="image/*" capture="environment">
-    <input class="sr" id="gal" type="file" accept="image/*">
+
+    <div class="actions">
+      <label class="btn glassbtn" for="gal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 16l-5-5-8 8"/></svg>Galería</label>
+      <button class="btn grad" id="btn-cam" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Cámara</button>
+    </div>
+    <button class="link manual" id="btn-manual" type="button">✎ Escribir una factura a mano</button>
+    <input class="sr" id="gal" type="file" accept="image/*" multiple>
+    <input class="sr" id="cam1" type="file" accept="image/*" capture="environment">
+
+    <div class="statusline">
+      <span id="q-status" class="q-status" role="status" aria-live="polite"></span>
+      <span id="sync-status" class="sync"></span>
+    </div>
+
+    <div class="sec-title"><h2>Últimas facturas</h2><button class="link" type="button" data-go="historial">Ver todo</button></div>
+    <div id="recent" class="list"></div>
+    <div id="empty-inicio" class="empty" hidden><p>Aún no tienes facturas este mes. Toca <b>Cámara</b> o <b>Galería</b>.</p></div>
   </section>
 
-  <!-- 3. REVISAR -->
-  <section id="v-revisar" class="view" hidden aria-labelledby="t-rev">
-    <header class="top">
-      <button class="back" id="btn-cancel" type="button">← Cancelar</button>
-      <span class="muted">Paso 2 de 2</span>
-    </header>
-    <h2 id="t-rev">Revisa los datos</h2>
-    <div id="notice" class="notice" hidden role="alert"></div>
+  <!-- 2. HISTORIAL -->
+  <section id="v-historial" class="view" hidden aria-labelledby="t-hist">
+    <div class="head">
+      <h1 id="t-hist">Historial</h1>
+      <button id="btn-xlsx" class="icon-btn glassbtn" type="button" aria-label="Bajar copia del mes en Excel"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
+    </div>
+    <div id="meses" class="chips scroll" role="group" aria-label="Elegir mes"></div>
+    <div class="glass monthbox">
+      <div><p class="muted small" id="m-lbl">Diciembre 2026</p><p class="mid" id="m-tot">S/ 0.00</p></div>
+      <p class="muted small right" id="m-extra"></p>
+    </div>
+    <div class="search glass">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+      <label class="sr" for="q">Buscar por nombre de empresa</label>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Buscar empresa">
+    </div>
+    <div id="chips" class="chips scroll" role="group" aria-label="Filtrar por tipo"></div>
+    <div id="hlist" class="list"></div>
+    <div id="empty-hist" class="empty" hidden><p id="empty-hist-text">No hay facturas en este mes.</p></div>
+  </section>
 
-    <div class="hero">
-      <span class="lbl">Total de la factura</span>
-      <span class="huge" id="h-total">S/ 0.00</span>
-      <div class="split"><span>Subtotal <b id="h-sub">0.00</b></span><span>IGV 18% <b id="h-igv">0.00</b> · automático</span></div>
+  <!-- 3. TIPOS Y AJUSTES -->
+  <section id="v-tipos" class="view" hidden aria-labelledby="t-tipos">
+    <div class="head"><h1 id="t-tipos">Tipos</h1></div>
+    <p class="muted small">Así se reparten tus compras este mes. Puedes crear tipos nuevos.</p>
+    <div id="tlist" class="list"></div>
+    <form id="newtype-form" class="glass row-form">
+      <label class="sr" for="f-tnew">Nombre del tipo nuevo</label>
+      <input id="f-tnew" placeholder="Nuevo tipo, por ejemplo: Herramientas" maxlength="24" autocomplete="off">
+      <button class="btn small grad" type="submit">Crear</button>
+    </form>
+    <span class="err" id="e-tnew"></span>
+
+    <h2 class="mt">Google Sheets</h2>
+    <div class="glass card">
+      <p class="small" id="gs-state">Sin conectar.</p>
+      <label class="fl" for="f-gs">Enlace de conexión</label>
+      <input id="f-gs" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" inputmode="url">
+      <div class="two">
+        <button id="btn-gs-save" class="btn small grad" type="button">Conectar</button>
+        <button id="btn-gs-sync" class="btn small glassbtn" type="button">Enviar ahora</button>
+      </div>
+      <a id="gs-open" class="link" href="#" target="_blank" rel="noopener" hidden>Abrir mi Google Sheet</a>
+    </div>
+
+    <h2 class="mt">App</h2>
+    <div class="glass card">
+      <button id="btn-install" class="btn small grad" type="button" hidden>Instalar en el celular</button>
+      <p id="ios-tip" class="small muted" hidden>En iPhone: toca Compartir y elige <b>Agregar a inicio</b>.</p>
+      <p class="small muted">Tus facturas se guardan en este celular. Con Google Sheets conectado, también quedan en tu cuenta de Google.</p>
+    </div>
+  </section>
+
+  <!-- 4. REVISAR / EDITAR -->
+  <section id="v-revisar" class="view" hidden aria-labelledby="t-rev">
+    <div class="head">
+      <button class="link back" id="btn-cancel" type="button">← Volver</button>
+      <span class="muted small" id="rev-state"></span>
+    </div>
+    <h1 id="t-rev">Revisa los datos</h1>
+    <div id="notice" class="notice" hidden role="alert"></div>
+    <img id="rev-photo" class="rev-photo" alt="Foto de la factura" hidden>
+
+    <div class="glass hero small-hero">
+      <p class="muted small">Total de la factura</p>
+      <p class="mid" id="r-total">S/ 0.00</p>
+      <p class="split"><span><span class="muted">Subtotal</span> <b id="r-sub">0.00</b></span><span><span class="muted">IGV 18%</span> <b id="r-igv">0.00</b> · automático</span></p>
     </div>
 
     <form id="form" novalidate autocomplete="off">
@@ -110,35 +141,49 @@
       </div>
       <div class="field"><label for="f-empresa">Empresa donde compraste</label><input id="f-empresa" placeholder="Nombre de la empresa"><span class="err" id="e-empresa"></span></div>
       <div class="field"><label for="f-detalle">Detalle: lo que compraste</label><input id="f-detalle" placeholder="Por ejemplo: Diésel B5, 8 galones"></div>
-
       <div class="field">
         <span class="fl" id="tl">Tipo <span class="muted">· la app te sugiere uno</span></span>
         <div id="tipos" class="chips wrap" role="group" aria-labelledby="tl"></div>
-        <div id="newtype" class="newtype" hidden>
-          <label class="sr" for="f-newtype">Nombre del tipo nuevo</label>
-          <input id="f-newtype" placeholder="Nombre del tipo nuevo" maxlength="24">
-          <button id="btn-addtype" type="button" class="solid small">Agregar</button>
-        </div>
         <span class="err" id="e-tipo"></span>
       </div>
-
       <div class="field"><label for="f-sub">Subtotal (S/)</label><input id="f-sub" inputmode="decimal" placeholder="0.00" class="right"><span class="err" id="e-sub"></span></div>
       <div class="field"><label for="f-nota">Nota (opcional)</label><input id="f-nota" placeholder="Espacio libre para lo que quieras"></div>
-
       <details class="raw" id="raw"><summary>Ver el texto que leyó la app</summary><pre id="raw-text"></pre></details>
-
-      <button id="btn-save" class="solid" type="submit">Guardar en la tabla</button>
-      <button id="btn-delete" class="danger" type="button" hidden>Borrar esta factura</button>
+      <button id="btn-save" class="btn grad full" type="submit">Guardar</button>
+      <button id="btn-delete" class="btn danger full" type="button" hidden>Borrar esta factura</button>
     </form>
+  </section>
+
+  <!-- 5. CÁMARA RÁPIDA -->
+  <section id="v-camara" class="camera" hidden aria-label="Cámara">
+    <video id="video" playsinline muted autoplay></video>
+    <div class="cam-flash" id="flash"></div>
+    <div class="cam-top">
+      <button id="cam-close" class="btn small glassbtn" type="button">Listo</button>
+      <span class="pill" id="cam-count">0 fotos</span>
+    </div>
+    <div class="cam-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="cam-tip">Pon la factura de frente, con buena luz. Toma todas las que quieras seguidas.</p>
+    <div class="cam-bottom">
+      <label class="round glassbtn" for="gal" aria-label="Elegir de la galería"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 16l-5-5-8 8"/></svg></label>
+      <button id="shutter" class="shutter" type="button" aria-label="Tomar foto"><span></span></button>
+      <button id="cam-done" class="round grad" type="button" aria-label="Terminar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+    </div>
   </section>
 </main>
 
+<nav id="nav" class="nav glass" aria-label="Menú">
+  <button type="button" data-go="inicio" aria-label="Inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Inicio</span></button>
+  <button type="button" data-go="historial" aria-label="Historial"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg><span>Historial</span></button>
+  <button type="button" data-go="tipos" aria-label="Tipos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg><span>Tipos</span></button>
+</nav>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="m-title">
     <h3 id="m-title">¿Borrar esta factura?</h3>
     <p id="m-text" class="muted">No se puede deshacer.</p>
-    <div class="two"><button id="m-no" class="outline" type="button">No, volver</button><button id="m-yes" class="danger" type="button">Sí, borrar</button></div>
+    <div class="two"><button id="m-no" class="btn glassbtn" type="button">No, volver</button><button id="m-yes" class="btn danger" type="button">Sí, borrar</button></div>
   </div>
 </div>
 
