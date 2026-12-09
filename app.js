@@ -7,6 +7,8 @@
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  // Enlace de Google Sheets de Pedro (se puede cambiar en Tipos > Google Sheets)
+  var GS_DEFAULT = 'https://script.google.com/macros/s/AKfycbyOS3pz2CZcqgID3s-olEEfs2J17Dj1qGSsZpnu9MttOvDomdkqPkbJvPzDZ_oE8Q5m/exec';
   var MES3 = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
 
   /* ---------- Guardado ---------- */
@@ -48,7 +50,7 @@
     custom: store.get('fy.types', []),
     memory: store.get('fy.memory', {}),
     nombre: store.get('fy.name', 'Pedro'),
-    gsUrl: store.get('fy.gs', ''),
+    gsUrl: store.get('fy.gs', GS_DEFAULT),
     gsSheet: store.get('fy.gsSheet', ''),
     delq: store.get('fy.delq', []),
     q: '', filtro: '', mes: '', view: 'inicio', editingId: null, tipo: '', photoURL: '', from: 'inicio'
@@ -703,6 +705,9 @@
   if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () {}); }
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* la app sigue funcionando */ }); });
+    // Cuando sale una versión nueva, se recarga sola una vez.
+    var hadCtl = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadCtl && !reloaded) { reloaded = true; location.reload(); } });
   }
   show('inicio', false);
   try { history.replaceState({ v: 'inicio' }, ''); } catch (e) { /* nada */ }

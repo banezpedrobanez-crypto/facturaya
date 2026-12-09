@@ -1,6 +1,6 @@
 /* Diseñado y desarrollado por Pedro Bañez Paucar (PB) - 2026
    Service worker de FacturaYa: guarda la app para que abra sin internet. */
-var VERSION = 'facturaya-v3';
+var VERSION = 'facturaya-v4';
 var CORE = ['./', 'index.html', 'app.css', 'app.js', 'parser.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'fonts/sora-latin-400-normal.woff2', 'fonts/sora-latin-600-normal.woff2', 'fonts/sora-latin-700-normal.woff2', 'fonts/sora-latin-800-normal.woff2', 'vendor/tesseract.min.js', 'vendor/xlsx.mini.min.js'];
 var HEAVY = ['vendor/worker.min.js', 'vendor/tesseract-core-simd-lstm.wasm.js', 'vendor/tesseract-core-lstm.wasm.js', 'vendor/spa.traineddata.gz'];
 
